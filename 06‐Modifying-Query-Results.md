@@ -82,3 +82,19 @@ db.inspections.find(
   { business_name: 1, result: 1, _id: 0 }
 )
 ```
+
+## Count Documents
+Use db.collection.countDocuments() to count the number of documents that match a query. countDocuments() takes two parameters: a query document and an options document.
+
+Syntax:
+```javascript
+db.collection.countDocuments( <query>, <options> )
+The query selects the documents to be counted.
+```
+Examples:
+```javascript
+// Count number of docs in trip collection
+db.trips.countDocuments({})
+// Count number of trips over 120 minutes by subscribers
+db.trips.countDocuments({ tripduration: { $gt: 120 }, usertype: "Subscriber" })
+```
