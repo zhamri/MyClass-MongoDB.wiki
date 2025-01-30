@@ -64,7 +64,7 @@ db.podcasts.updateOne(
 )
 ```
 
-## Updating MongoDB Documents by Using findAndModify()
+## Updating Documents by Using findAndModify()
 The findAndModify() method is used to find and replace a single document in MongoDB. It accepts a filter document, a replacement document, and an optional options object. The following code shows an example:
 
 ```javascript
@@ -73,4 +73,14 @@ db.podcasts.findAndModify({
   update: { $inc: { subscribers: 1 } },
   new: true,
 })
+```
+
+## Updating Documents by Using updateMany()
+To update multiple documents, use the updateMany() method. This method accepts a filter document, an update document, and an optional options object. The following code shows an example:
+
+```javascript
+db.books.updateMany(
+  { publishedDate: { $lt: new Date("2019-01-01") } },
+  { $set: { status: "LEGACY" } }
+)
 ```
