@@ -55,5 +55,57 @@ var pipeline = [
 db.sales.aggregate(pipeline)
 ```
 
+## Static Mapping
+search_index.json
+```json
+{
+  "name": "sample_supplies-sales-static",
+  "searchAnalyzer": "lucene.standard",
+  "analyzer": "lucene.standard",
+  "collectionName": "sales",
+  "database": "sample_supplies",
+  "mappings": {
+      "dynamic": false,
+      "fields": {
+          "storeLocation": {
+              "type": "string"
+          }
+      }
+  }
+}
+```
+```
+atlas clusters search indexes create --clusterName myAtlasClusterEDU -f /app/search_index.json
+```
+
+## Using $search and Compound Operators
+The compound operator within the $search aggregation stage allows us to give weight to different field and also filter our results without having to create additional aggregation stages. The four options for the compound operator are "must", "mustNot, "should", and "filter".
+
+"must" will exclude records that do not meet the criteria. "mustNot" will exclude results that do meet the criteria. "should" will allow you to give weight to results that do meet the criteria so that they appear first. "filter" will remove results that do not meet the criteria.
+
+```json
+$search {
+  "compound": {
+    "must": [{
+      "text": {
+        "query": "field",
+        "path": "habitat"
+      }
+    }],
+    "should": [{
+      "range": {
+        "gte": 45,
+        "path": "wingspan_cm",
+        "score": {"constant": {"value": 5}}
+      }
+    }]
+  }
+}
+```
+
+
+
+
+
 
 
